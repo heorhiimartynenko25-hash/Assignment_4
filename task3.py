@@ -1,10 +1,14 @@
 def analyze_methods(data:list) -> dict:
     """
 
-    :param data: Список зі словниками, що містять дані для налізу методів розв'язання диференціальних рівнянь
-    :return: Словник, де ключ - метод розв'язування, а значення - словник зі збіркою статистичних показників
+    :param data: Список зі словниками, що містять дані для налізу методів розв'язання диференціальних рівнянь.
+    :return: Словник, де ключ - метод розв'язування, а значення - словник зі збіркою статистичних показників: max_error, total_time_ms, iterations_count.
     """
     out = {}
+    #заповнимо out шаблонними даними
+    for entry in data:
+        out[entry["method"]] = {"max_error" : -1, "total_time_ms" : 0, "iterations_count" : 0}
+
 
     return out
 
@@ -16,3 +20,5 @@ experiments_data = [
 {"method": "Euler", "iteration": 3, "error": 0.22, "time_ms": 1.2},
 {"method": "Newton", "iteration": 1, "error": 0.05, "time_ms": 2.1}
 ]
+
+print(analyze_methods(experiments_data))
