@@ -8,7 +8,14 @@ def analyze_methods(data:list) -> dict:
     #заповнимо out шаблонними даними
     for entry in data:
         out[entry["method"]] = {"max_error" : -1, "total_time_ms" : 0, "iterations_count" : 0}
+    # тепер реальне заповнення
+    for entry in data:
+        if entry["error"] > out[entry["method"]]["max_error"]:
+                out[entry["method"]]["max_error"] = entry["error"]
 
+        out[entry["method"]]["total_time_ms"] += entry["time_ms"]
+
+        out[entry["method"]]["iterations_count"] += 1
 
     return out
 
