@@ -28,4 +28,6 @@ experiments_data = [
 {"method": "Newton", "iteration": 1, "error": 0.05, "time_ms": 2.1}
 ]
 
-print(analyze_methods(experiments_data))
+analysis_results = analyze_methods(experiments_data)
+for key in analysis_results:
+    print(f"{key}: {analysis_results[key]}")
