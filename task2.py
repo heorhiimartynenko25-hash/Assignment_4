@@ -18,6 +18,7 @@ def get_successful_students(students_list:list, passing_score=60) -> dict[str, i
         if checker:
             average_score = round(average_score / len(scores), 2)
             out[student["name"]] = average_score
+        checker = True
 
     return out
 
@@ -28,3 +29,5 @@ students_math_results = [
 {"name": "Іван", "scores": {"Calculus": 92, "Algebra": 88, "Discrete Math": 95}},
 {"name": "Анна", "scores": {"Calculus": 45, "Algebra": 60, "Discrete Math": 50}}
 ]
+
+print(get_successful_students(students_math_results))
