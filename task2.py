@@ -3,9 +3,21 @@ def get_successful_students(students_list:list, passing_score=60) -> dict[str, i
 
     :param students_list: Список студентів для аналізу оцінок
     :param passing_score: Прохідний бал, за яким відбувається відбір
-    :return: Словник, де ключ - ім'я студента, що пройшов відбір, а значення - його середній бал.
+    :return: Словник, де ключ - ім'я студента, що пройшов відбір, а значення - його середній бал, округлений до сотих.
     """
     out = {}
+    checker = True
+    for student in students_list:
+        scores = student["scores"].values()
+        average_score = 0
+        for score in scores:
+            if score < passing_score:
+                checker = False
+                break
+            average_score += score
+        if checker:
+            average_score = round(average_score / len(scores), 2)
+            out[student["name"]] = average_score
 
     return out
 
